@@ -1,0 +1,23 @@
+{
+    "background": "#092635",
+    "black": "#000000",
+    "blue": "#2472C8",
+    "brightBlack": "#666666",
+    "brightBlue": "#3B8EEA",
+    "brightCyan": "#29B8DB",
+    "brightGreen": "#23D18B",
+    "brightPurple": "#D670D6",
+    "brightRed": "#F14C4C",
+    "brightWhite": "#FFFFFF",
+    "brightYellow": "#F5F543",
+    "cursorColor": "#FFFFFF",
+    "cyan": "#11A8CD",
+    "foreground": "#85C7D7",
+    "green": "#0DBC79",
+    "name": "J0hner's Dark+",
+    "purple": "#BC3FBC",
+    "red": "#CD3131",
+    "selectionBackground": "#175372",
+    "white": "#E5E5E5",
+    "yellow": "#E5E510"
+}

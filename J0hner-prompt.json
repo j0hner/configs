@@ -1,0 +1,84 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "final_space": true,
+  "terminal_background":"#092635",
+  "version": 3,
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "type": "os",
+          "style": "diamond",
+          "background": "#1B4242",
+          "foreground":"#9EC8B9",
+          "trailing_diamond": "\ue0b0",
+          "template": " {{if .WSL}}WSL {{end}}{{.Icon}} "
+        },
+        {
+          "type": "text",
+          "style": "diamond",
+          "background": "#1B4242",
+          "foreground":"#9EC8B9",
+          "trailing_diamond": "\ue0b0",
+          "leading_diamond": "\ue0d7",
+          "template": " {{.UserName}}<#5C8374>@</>{{.HostName}} "
+        },
+        {
+          "type": "path",
+          "style": "diamond",
+          "background": "#1B4242",
+          "foreground":"#5C8374",
+          "trailing_diamond": "\ue0b0",
+          "leading_diamond": "\ue0d7",
+          "template": " {{.PWD}} "
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "right",
+      "segments": [
+        {
+          "type": "executiontime",
+          "style": "plain",
+          "foreground":"#5C8374",
+          "background":"transparent",
+          "template": "{{.FormattedMs}}",
+          "properties": {
+            "style": "austin",
+            "always_enabled": true
+          }
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground":"#5C8374",
+          "background":"transparent",
+          "template": "{{if .Root}}\uf4df{{else}}\uf155{{end}} \ue285"
+        }
+      ]
+    }
+  ],
+
+  "secondary_prompt": {
+    "background": "transparent",
+    "foreground":"#5C8374",
+    "template": "{{if .Root}}\uf4df{{else}}\uf155{{end}} \ue285"
+  },
+
+  "transient_prompt": {
+    "background": "transparent",
+    "foreground":"#5C8374",
+    "template": "{{if .Root}}\uf4df{{else}}\uf155{{end}} \ue285 "
+  }
+}
