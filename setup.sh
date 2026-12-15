@@ -10,30 +10,44 @@ if [[ -t 1 ]]; then
     RED='\033[0;31m'
     GREEN='\033[0;32m'
     YELLOW='\033[0;33m'
-    CYAN='\033[0;36m'
+    BOLD='\033[0;36m'
     RESET='\033[0m'
 else
     RED=''
     GREEN=''
     YELLOW=''
-    CYAN=''
+    BOLD=''
     RESET=''
 fi
 
+PACKAGES=(
+    git
+    neovim
+    tmux
+    yazi
+    unzip
+    grep
+    curl
+    wget
+    ripgrep
+    fd-find
+	fzf
+)
+
 info() {
-    echo -e "${CYAN}$1${RESET}"
+    echo -e "$1..."
 }
 
 success() {
-    echo -e "${GREEN}-> $1${RESET}"
+    echo -e "-> ${BOLD}${GREEN}$1${RESET}"
 }
 
 warning() {
-    echo -e "${YELLOW}-> $1${RESET}"
+    echo -e "-> ${BOLD}${YELLOW}$1${RESET}"
 }
 
 error() {
-    echo -e "${RED}-> $1${RESET}"
+    echo -e "-> ${BOLD}${RED}$1${RESET}"
 }
 
 run() {
@@ -70,31 +84,31 @@ export HOME="$REAL_HOME"
 
 CONFIG_DIR="$REAL_HOME/.config"
 
+
 # --------------------------------------------------
 # Package installation
 # --------------------------------------------------
 
-info "Adding Yazi repository..."
-
-install -d -m 755 /usr/share/keyrings
-
-run "Downloading Yazi keyring" \
-    curl -fsSL https://yazi-rs.github.io/builds/yazi-keyring.gpg \
-    -o /usr/share/keyrings/yazi-keyring.gpg
-
-chmod 644 /usr/share/keyrings/yazi-keyring.gpg
-
-echo 'deb [signed-by=/usr/share/keyrings/yazi-keyring.gpg] https://yazi-rs.github.io/builds/ stable main' \
-    > /etc/apt/sources.list.d/yazi.list
-
 info "Updating package repositories..."
 run "Package repository update" apt-get update -y
 
-info "Installing apt packages..."
-run "Package installation" \
-    apt-get install -y git neovim tmux yazi unzip grep curl
+PACKAGE_FAILED=0
 
-info "Installing Oh My Posh..."
+for package in "${PACKAGES[@]}"; do
+    printf "Installing %s\n" "$package"
+
+    if apt-get install -y "$package" >/dev/null 2>&1; then
+        success "Success"
+    else
+        error "Failed"
+        ((PACKAGE_FAILED += 1))
+    fi
+done
+
+if (( PACKAGE_FAILED > 0 )); then
+    error "$PACKAGE_FAILED package(s) failed to install"
+    exit 1
+fi
 
 if command -v oh-my-posh >/dev/null 2>&1; then
     warning "Oh My Posh already installed. Skipping"
@@ -200,6 +214,14 @@ else
     success "Added Oh My Posh initialization to bashrc"
 fi
 
+if grep -Fq '# AUTO GENERATED ALIASES' "$BASHRC" 2>/dev/null; then
+	warning "Custom aliases found. Skipping"
+else
+	printf "# AUTO GENERATED ALIASES\n# the preceding line is used as a flag" >> "$BASHRC"
+	cat "$TEMP_DIR/aliases" >> "$BASHRC"
+	success "Added aliases"
+fi
+
 # --------------------------------------------------
 # Finish
 # --------------------------------------------------
@@ -207,4 +229,6 @@ fi
 echo
 info "--------------------------------"
 success "Installation completed successfully"
-info "Run: source ~/.bashrc"
+info "Restart your terminal to apply changes"
+info "--------------------------------"
+
